@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vajra Shone — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A45C;
+    --gold-light: #E6C98F;
+    --gold-soft: #DDBC7A;
+    --gold-dark: #A8894F;
+    --gold-deep: #6B5530;
+    --bg-cream: #F5EFE6;
+    --bg-warm: #EFE6D8;
+    --bg-deep: #E8DDC9;
+    --bg-blush: #F0E4D6;
+    --ink: #2B2B2B;
+    --ink-soft: #5C544A;
+    --ink-muted: #8A7E6E;
+    --line: rgba(168, 137, 79, 0.18);
+    --line-strong: rgba(168, 137, 79, 0.4);
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #d8cfc0;
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 40px 20px;
+  }
+
+  /* ============ A4 PAGE ============ */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 30px;
+    background: var(--bg-cream);
+    padding: 22mm 20mm;
+    position: relative;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.25);
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page-warm { background: var(--bg-warm); }
+  .page-dark { background: var(--ink); color: var(--bg-cream); }
+
+  /* Page header / footer */
+  .page-tag {
+    position: absolute;
+    top: 12mm; right: 20mm;
+    font-family: 'Cinzel', serif;
+    font-size: 8.5px;
+    letter-spacing: 0.32em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+  }
+  .page-dark .page-tag { color: var(--gold-light); }
+  .page-num {
+    position: absolute;
+    bottom: 12mm; right: 20mm;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .page-dark .page-num { color: rgba(245,239,230,0.5); }
+  .page-name {
+    position: absolute;
+    bottom: 12mm; left: 20mm;
+    font-family: 'Cinzel', serif;
+    font-size: 8.5px;
+    letter-spacing: 0.32em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+  }
+  .page-dark .page-name { color: var(--gold-light); }
+
+  /* Common typography */
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+  }
+  .page-dark .section-num { color: var(--gold-light); }
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 9.5px;
+    letter-spacing: 0.32em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .page-dark .section-eyebrow { color: var(--gold-light); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .page-dark .section-title { color: var(--bg-cream); }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-dark);
+    font-weight: 400;
+  }
+  .page-dark .section-title em { color: var(--gold-light); }
+  .section-lead {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 470px;
+    font-weight: 400;
+    margin-bottom: 32px;
+  }
+  .page-dark .section-lead { color: rgba(245,239,230,0.7); }
+
+  .divider {
+    height: 0.5px;
+    background: var(--line-strong);
+    width: 40px;
+    margin: 0 0 20px;
+  }
+  .page-dark .divider { background: var(--gold); }
+
+  /* ============ COVER ============ */
+  .cover {
+    background: var(--bg-cream);
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 26mm 20mm;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60%; height: 60%;
+    background: radial-gradient(circle at 100% 0%, rgba(201,164,92,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cover-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    z-index: 1;
+  }
+  .cover-id {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+  .cover-id strong {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 10px;
+  }
+  .cover-meta {
+    text-align: right;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+  .cover-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 1;
+  }
+  .cover-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.45em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 110px;
+    line-height: 0.95;
+    color: var(--gold-dark);
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+  .cover-sub {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+  .cover-sub::before, .cover-sub::after {
+    content: ''; display: block;
+    width: 60px; height: 0.5px;
+    background: var(--gold-dark);
+  }
+  .cover-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1.4;
+    max-width: 380px;
+    font-weight: 300;
+  }
+  .cover-bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    z-index: 1;
+    padding-top: 20px;
+    border-top: 0.5px solid var(--line);
+  }
+  .cover-doc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .cover-doc small {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--gold-dark);
+    margin-top: 6px;
+  }
+  .cover-vol {
+    text-align: right;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    color: var(--gold-dark);
+    line-height: 1.8;
+    text-transform: uppercase;
+  }
+  .cover-vol strong { display: block; color: var(--ink); font-size: 10px; }
+
+  /* ============ TOC ============ */
+  .toc-list {
+    list-style: none;
+    margin-top: 30px;
+  }
+  .toc-list li {
+    display: flex;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 0.5px solid var(--line);
+    gap: 24px;
+  }
+  .toc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold-dark);
+    width: 30px;
+    flex-shrink: 0;
+  }
+  .toc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: var(--ink);
+    flex: 1;
+    font-weight: 400;
+  }
+  .toc-dots {
+    flex: 1;
+    border-bottom: 0.5px dotted var(--line-strong);
+    margin: 0 16px;
+    transform: translateY(-4px);
+  }
+  .toc-page {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+  }
+
+  /* ============ LOGO PAGE ============ */
+  .logo-display {
+    background: var(--bg-warm);
+    padding: 50px;
+    text-align: center;
+    margin-bottom: 28px;
+    border: 0.5px solid var(--line);
+  }
+  .logo-display img { max-width: 70%; height: auto; }
+  .logo-spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 18px;
+  }
+  .logo-spec {
+    border-left: 2px solid var(--gold);
+    padding-left: 14px;
+  }
+  .logo-spec h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 9.5px;
+    letter-spacing: 0.28em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .logo-spec p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ============ CLEAR SPACE ============ */
+  .clearspace-canvas {
+    background: var(--bg-warm);
+    padding: 40px;
+    position: relative;
+    text-align: center;
+    margin-bottom: 24px;
+    border: 0.5px solid var(--line);
+  }
+  .clearspace-frame {
+    position: relative;
+    display: inline-block;
+    padding: 60px;
+  }
+  .clearspace-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px dashed var(--gold);
+  }
+  .clearspace-frame img {
+    max-width: 280px;
+    display: block;
+  }
+  .clearspace-marker {
+    position: absolute;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dark);
+    background: var(--bg-cream);
+    padding: 2px 8px;
+    border: 0.5px solid var(--gold);
+    text-transform: uppercase;
+  }
+  .marker-top { top: 28px; left: 50%; transform: translateX(-50%); }
+  .marker-bottom { bottom: 28px; left: 50%; transform: translateX(-50%); }
+  .marker-left { left: 28px; top: 50%; transform: translateY(-50%); }
+  .marker-right { right: 28px; top: 50%; transform: translateY(-50%); }
+
+  .x-letter {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--gold);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    border-radius: 50%;
+    margin: 0 4px;
+  }
+
+  .min-size-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .min-size-card {
+    background: var(--bg-warm);
+    padding: 22px 18px;
+    text-align: center;
+    border: 0.5px solid var(--line);
+  }
+  .min-size-card .size-img {
+    background: var(--bg-cream);
+    padding: 18px;
+    margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 80px;
+  }
+  .min-size-card img { max-width: 100%; }
+  .min-size-card.s-large img { max-width: 90%; }
+  .min-size-card.s-mid img { max-width: 60%; }
+  .min-size-card.s-small img { max-width: 35%; }
+  .min-size-card h5 {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .min-size-card span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ============ TYPOGRAPHY PAGE ============ */
+  .type-spec {
+    border-bottom: 0.5px solid var(--line);
+    padding: 26px 0;
+  }
+  .type-spec:last-child { border-bottom: none; }
+  .type-spec-meta {
+    display: flex; gap: 24px; align-items: baseline;
+    margin-bottom: 18px;
+  }
+  .type-tag {
+    background: var(--ink);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    padding: 6px 14px;
+    text-transform: uppercase;
+  }
+  .type-name {
+    font-family: 'Cinzel', serif;
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+  }
+  .type-role {
+    flex: 1;
+    text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .type-sample-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 64px;
+    font-weight: 400;
+    color: var(--gold-dark);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .type-sample-secondary {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    letter-spacing: 0.32em;
+    color: var(--ink);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .type-sample-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.55;
+    max-width: 460px;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .type-sample-ui {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 460px;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .type-charset {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+  .type-spec.alt .type-charset {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.18em;
+  }
+  .type-spec.body-spec .type-charset {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .type-spec.ui-spec .type-charset {
+    font-family: 'Inter', sans-serif;
+  }
+  .type-pairing-note {
+    background: var(--bg-warm);
+    padding: 16px 22px;
+    margin-top: 20px;
+    border-left: 2px solid var(--gold);
+  }
+  .type-pairing-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .scale-table {
+    margin-top: 18px;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .scale-table tr { border-bottom: 0.5px solid var(--line); }
+  .scale-table td {
+    padding: 12px 8px;
+    vertical-align: middle;
+  }
+  .scale-table td:first-child {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    width: 22%;
+  }
+  .scale-table td:nth-child(2) {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink);
+    flex: 1;
+  }
+  .scale-table td:last-child {
+    text-align: right;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--ink-muted);
+    width: 22%;
+    letter-spacing: 0.04em;
+  }
+  .scale-h1 { font-size: 34px; font-style: italic; font-weight: 400; line-height: 1.1; }
+  .scale-h2 { font-size: 26px; font-style: italic; font-weight: 400; line-height: 1.15; }
+  .scale-h3 { font-size: 20px; font-weight: 400; line-height: 1.25; }
+  .scale-eyebrow {
+    font-family: 'Cinzel', serif !important;
+    font-size: 11px !important;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+  }
+  .scale-body { font-size: 15px; line-height: 1.55; }
+  .scale-caption { font-family: 'Inter', sans-serif !important; font-size: 11px; color: var(--ink-soft); }
+
+  /* ============ COLOR PALETTE ============ */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .swatch-card {
+    background: var(--bg-warm);
+    overflow: hidden;
+    border: 0.5px solid var(--line);
+  }
+  .swatch-color {
+    height: 110px;
+    display: flex; align-items: flex-end;
+    padding: 14px 18px;
+  }
+  .swatch-color .hex-on {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .swatch-meta {
+    padding: 16px 18px;
+    background: var(--bg-cream);
+  }
+  .swatch-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .swatch-role {
+    font-family: 'Cinzel', serif;
+    font-size: 8.5px;
+    letter-spacing: 0.28em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .swatch-codes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: var(--ink-soft);
+  }
+  .swatch-codes b {
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    font-size: 8.5px;
+  }
+  .swatch-codes span { font-family: 'Inter', monospace; letter-spacing: 0.02em; }
+
+  .palette-tertiary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .palette-tertiary .mini-swatch {
+    text-align: center;
+  }
+  .mini-swatch .mini-color {
+    height: 70px;
+    margin-bottom: 8px;
+    border: 0.5px solid var(--line);
+  }
+  .mini-swatch h6 {
+    font-family: 'Cinzel', serif;
+    font-size: 8.5px;
+    letter-spacing: 0.22em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .mini-swatch span {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .palette-usage {
+    background: var(--ink);
+    color: var(--bg-cream);
+    padding: 22px 26px;
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .palette-usage h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .palette-usage p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(245,239,230,0.78);
+  }
+
+  /* ============ ICONOGRAPHY ============ */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .icon-card {
+    background: var(--bg-warm);
+    padding: 22px 14px 18px;
+    text-align: center;
+    border: 0.5px solid var(--line);
+  }
+  .icon-card svg {
+    width: 42px; height: 42px;
+    color: var(--gold-dark);
+    margin: 0 auto 12px;
+    display: block;
+  }
+  .icon-card h6 {
+    font-family: 'Cinzel', serif;
+    font-size: 8.5px;
+    letter-spacing: 0.25em;
+    color: var(--ink);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .icon-card span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .icon-rules {
+    background: var(--ink);
+    color: var(--bg-cream);
+    padding: 22px 26px;
+    margin-bottom: 22px;
+  }
+  .icon-rules h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 9.5px;
+    letter-spacing: 0.32em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .icon-rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+  }
+  .icon-rule {
+    padding-left: 16px;
+    border-left: 1px solid var(--gold);
+  }
+  .icon-rule b {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .icon-rule p {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: rgba(245,239,230,0.7);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  .ornament-row {
+    display: flex; justify-content: space-around; align-items: center;
+    background: var(--bg-warm);
+    padding: 30px 20px;
+    border: 0.5px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .ornament-row svg {
+    color: var(--gold-dark);
+  }
+  .ornament-caption {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* ============ BUTTONS ============ */
+  .button-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .button-card {
+    background: var(--bg-warm);
+    padding: 30px 24px;
+    text-align: center;
+    border: 0.5px solid var(--line);
+  }
+  .button-card.dark {
+    background: var(--ink);
+  }
+  .button-card h5 {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .button-card.dark h5 { color: var(--gold-light); }
+  .btn-demo {
+    display: inline-block;
+    margin-bottom: 14px;
+    cursor: default;
+  }
+  .btn-solid-demo {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    padding: 14px 30px;
+    background: var(--ink);
+    color: var(--bg-cream);
+    border: none;
+    text-transform: uppercase;
+  }
+  .btn-ghost-demo {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    padding: 14px 30px;
+    background: transparent;
+    color: var(--gold-dark);
+    border: 0.75px solid var(--gold-dark);
+    text-transform: uppercase;
+  }
+  .btn-gold-demo {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    padding: 14px 30px;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    text-transform: uppercase;
+  }
+  .btn-outline-light-demo {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    padding: 14px 30px;
+    background: transparent;
+    color: var(--gold-light);
+    border: 0.75px solid rgba(201,164,92,0.5);
+    text-transform: uppercase;
+  }
+  .btn-link-demo {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 4px;
+    border-bottom: 0.5px solid var(--gold);
+  }
+  .button-card .btn-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .button-card.dark .btn-caption { color: rgba(245,239,230,0.55); }
+
+  .button-spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+  }
+  .button-spec-table th, .button-spec-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .button-spec-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    font-weight: 500;
+    background: var(--bg-warm);
+  }
+  .button-spec-table td {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .button-spec-table td:first-child {
+    font-family: 'Cinzel', serif;
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+  }
+
+  /* ============ LOGO ON BACKGROUNDS ============ */
+  .bg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .bg-card {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    border: 0.5px solid var(--line);
+    overflow: hidden;
+  }
+  .bg-card img { max-width: 60%; max-height: 60%; }
+  .bg-card.bg-cream { background: var(--bg-cream); }
+  .bg-card.bg-warm { background: var(--bg-warm); }
+  .bg-card.bg-gold {
+    background: var(--gold);
+  }
+  .bg-card.bg-gold img { filter: brightness(0) saturate(100%) invert(15%); }
+  .bg-card.bg-ink { background: var(--ink); }
+  .bg-card.bg-ink img { filter: brightness(0) saturate(100%) invert(82%) sepia(38%) saturate(346%) hue-rotate(2deg) brightness(96%) contrast(86%); }
+  .bg-card.bg-deep { background: var(--bg-deep); }
+  .bg-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 0.5px solid currentColor;
+  }
+  .bg-card.bg-cream .bg-tag { color: var(--gold-dark); }
+  .bg-card.bg-warm .bg-tag { color: var(--gold-dark); }
+  .bg-card.bg-gold .bg-tag { color: var(--ink); border-color: var(--ink); }
+  .bg-card.bg-ink .bg-tag { color: var(--gold-light); }
+  .bg-card.bg-deep .bg-tag { color: var(--gold-dark); }
+  .bg-caption {
+    position: absolute;
+    bottom: 12px; left: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11.5px;
+  }
+  .bg-card.bg-cream .bg-caption { color: var(--ink); }
+  .bg-card.bg-warm .bg-caption { color: var(--ink); }
+  .bg-card.bg-gold .bg-caption { color: var(--ink); }
+  .bg-card.bg-ink .bg-caption { color: var(--bg-cream); }
+  .bg-card.bg-deep .bg-caption { color: var(--ink); }
+
+  .dont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .dont-card {
+    aspect-ratio: 1.3;
+    background: var(--bg-warm);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    border: 0.5px solid var(--line);
+    overflow: hidden;
+  }
+  .dont-card img { max-width: 80%; max-height: 70%; }
+  .dont-card.dont-stretch img { transform: scaleX(1.5); }
+  .dont-card.dont-rotate img { transform: rotate(-12deg); }
+  .dont-card.dont-noisy {
+    background: linear-gradient(45deg, #aa3333 0%, #f1c40f 100%);
+  }
+  .dont-card.dont-recolor img {
+    filter: hue-rotate(180deg) saturate(2);
+  }
+  .dont-card.dont-low-contrast {
+    background: var(--gold-light);
+  }
+  .dont-card.dont-shadow img {
+    filter: drop-shadow(4px 4px 0 var(--ink));
+  }
+  .dont-x {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 22px; height: 22px;
+    background: #c0392b;
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .dont-label {
+    position: absolute;
+    bottom: 8px; left: 8px; right: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    text-align: center;
+    text-transform: uppercase;
+    background: rgba(245,239,230,0.85);
+    padding: 4px 6px;
+  }
+
+  /* ============ CLOSING ============ */
+  .closing {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 80px 40px;
+    min-height: 297mm;
+  }
+  .closing-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 46px;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+  .closing-line {
+    width: 40px; height: 0.5px;
+    background: var(--gold);
+    margin-bottom: 22px;
+  }
+  .closing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--bg-cream);
+    line-height: 1.5;
+    max-width: 420px;
+    margin-bottom: 50px;
+    font-weight: 300;
+  }
+  .closing-meta {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    color: rgba(201,164,92,0.7);
+    text-transform: uppercase;
+    line-height: 2;
+  }
+  .closing-meta strong {
+    display: block;
+    color: var(--gold-light);
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* ============ PRINT ============ */
+  @media print {
+    body { background: white; padding: 0; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  @media (max-width: 900px) {
+    body { padding: 12px; }
+    .page {
+      width: 100%;
+      padding: 8mm 6mm;
+      min-height: auto;
+    }
+    .page-tag, .page-num, .page-name {
+      position: static; display: inline-block;
+    }
+    .cover-title { font-size: 64px; }
+    .cover-tagline { font-size: 18px; }
+    .section-title { font-size: 28px; }
+    .swatch-grid, .button-pair, .bg-grid, .min-size-grid,
+    .icon-grid, .palette-tertiary, .icon-rules-grid, .dont-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .palette-usage { grid-template-columns: 1fr; }
+    .type-sample-display { font-size: 36px; }
+    .type-sample-secondary { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — COVER ============ -->
+<section class="page cover">
+  <div class="cover-top">
+    <div class="cover-id">
+      <strong>Vajra Shone</strong>
+      Surat · Est. 2024
+    </div>
+    <div class="cover-meta">
+      Volume 01<br>
+      Brand Guidelines
+    </div>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-eyebrow">The Brand Manual</div>
+    <h1 class="cover-title">Vajra Shone</h1>
+    <div class="cover-sub">Surat</div>
+    <p class="cover-tagline">A reference for the visual language of fine jewellery, born of Surat — the diamond city of the world.</p>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-doc">
+      Brand Guidelines
+      <small>Identity · Typography · Palette</small>
+    </div>
+    <div class="cover-vol">
+      <strong>Edition 01</strong>
+      Issued 2025
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 — INTRODUCTION & TOC ============ -->
+<section class="page">
+  <div class="page-tag">Vajra Shone · Brand Guidelines</div>
+  <span class="page-num">02</span>
+  <span class="page-name">Introduction</span>
+
+  <div class="section-num">— 00</div>
+  <div class="section-eyebrow">Introduction</div>
+  <h2 class="section-title">A house built on <em>thunder</em>,<br>a name etched in <em>radiance</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">Vajra means thunderbolt — unbreakable, eternal. Shone is the radiance it leaves behind. Together, they describe what a Vajra Shone heirloom is meant to be: enduring, luminous, made for the moments that hold a lifetime.</p>
+  <p class="section-lead" style="margin-top: -16px;">This document is the visual constitution of the brand. Every applied piece — from a polished invoice to a campaign banner — should pass through these pages first. When in doubt, reach for restraint, gold, and quiet space.</p>
+
+  <ul class="toc-list" style="margin-top: 50px;">
+    <li>
+      <span class="toc-num">01</span>
+      <span class="toc-title">Logo</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">P. 03</span>
+    </li>
+    <li>
+      <span class="toc-num">02</span>
+      <span class="toc-title">Logo Clear Space &amp; Sizing</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">P. 04</span>
+    </li>
+    <li>
+      <span class="toc-num">03</span>
+      <span class="toc-title">Typography</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">P. 05–06</span>
+    </li>
+    <li>
+      <span class="toc-num">04</span>
+      <span class="toc-title">Brand Palette</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">P. 07</span>
+    </li>
+    <li>
+      <span class="toc-num">05</span>
+      <span class="toc-title">Iconography</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">P. 08</span>
+    </li>
+    <li>
+      <span class="toc-num">06</span>
+      <span class="toc-title">Buttons &amp; Calls to Action</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">P. 09</span>
+    </li>
+    <li>
+      <span class="toc-num">07</span>
+      <span class="toc-title">Logo on Backgrounds</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">P. 10</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ PAGE 3 — LOGO ============ -->
+<section class="page">
+  <div class="page-tag">01 — Logo</div>
+  <span class="page-num">03</span>
+  <span class="page-name">The Identity</span>
+
+  <div class="section-num">— 01</div>
+  <div class="section-eyebrow">The Logo</div>
+  <h2 class="section-title">The signature of<br>the <em>house</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">The Vajra Shone wordmark is the primary expression of the brand. A flowing italic script paired with the small, engraved-spaced "Surat" line — a quiet seal of where every piece is born.</p>
+
+  <div class="logo-display">
+    <img src="images/vs_logo_2_3.png" alt="Vajra Shone primary logo">
+  </div>
+
+  <div class="logo-spec-grid">
+    <div class="logo-spec">
+      <h4>Construction</h4>
+      <p>Custom calligraphic script wordmark, anchored by the locale line "— SURAT —" in fine-spaced classical capitals. The two elements are inseparable in the primary lockup.</p>
+    </div>
+    <div class="logo-spec">
+      <h4>Primary Use</h4>
+      <p>Reserved for the brand-led applications: storefront signage, packaging, formal correspondence, certificates of authenticity, and the masthead of all digital platforms.</p>
+    </div>
+    <div class="logo-spec">
+      <h4>Color</h4>
+      <p>The logo lives in Primary Gold (#C9A45C) on cream, or Cream (#F5EFE6) on Ink Charcoal. A solid Ink version may be used only for legal or low-fidelity reproduction.</p>
+    </div>
+    <div class="logo-spec">
+      <h4>File Formats</h4>
+      <p>SVG and PDF for print and large-scale work. PNG with transparency for digital. Solid one-color EPS for embroidery, foil-stamping, and laser-engraving applications.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 4 — CLEAR SPACE & SIZING ============ -->
+<section class="page">
+  <div class="page-tag">02 — Clear Space</div>
+  <span class="page-num">04</span>
+  <span class="page-name">Logo Discipline</span>
+
+  <div class="section-num">— 02</div>
+  <div class="section-eyebrow">Clear Space &amp; Minimum Sizing</div>
+  <h2 class="section-title">Give the mark<br>room to <em>breathe</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">The Vajra Shone wordmark must always sit in protected space. The exclusion zone is defined by the cap-height of the "S" in <em>Surat</em>, marked here as <span class="x-letter">x</span>. No type, image, or graphic element should ever encroach on this margin.</p>
+
+  <div class="clearspace-canvas">
+    <div class="clearspace-frame">
+      <span class="clearspace-marker marker-top">x</span>
+      <span class="clearspace-marker marker-bottom">x</span>
+      <span class="clearspace-marker marker-left">x</span>
+      <span class="clearspace-marker marker-right">x</span>
+      <img src="images/vs_logo_2_3.png" alt="Vajra Shone logo with clear space">
+    </div>
+  </div>
+
+  <h3 style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.32em;color:var(--gold-dark);text-transform:uppercase;margin-top:30px;margin-bottom:6px;">Minimum Reproduction Sizes</h3>
+  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--ink-soft);max-width:480px;">Below these widths, the script's hairlines collapse. Never reproduce smaller than the digital threshold for screen, or the print threshold for ink.</p>
+
+  <div class="min-size-grid">
+    <div class="min-size-card s-large">
+      <div class="size-img"><img src="images/vs_logo_2_3.png" alt="logo standard"></div>
+      <h5>Standard</h5>
+      <span>60 mm wide · web hero</span>
+    </div>
+    <div class="min-size-card s-mid">
+      <div class="size-img"><img src="images/vs_logo_2_3.png" alt="logo card"></div>
+      <h5>Print Minimum</h5>
+      <span>32 mm wide · stationery</span>
+    </div>
+    <div class="min-size-card s-small">
+      <div class="size-img"><img src="images/vs_logo_2_3.png" alt="logo screen"></div>
+      <h5>Screen Minimum</h5>
+      <span>120 px wide · digital UI</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5 — TYPOGRAPHY (FAMILIES) ============ -->
+<section class="page">
+  <div class="page-tag">03 — Typography</div>
+  <span class="page-num">05</span>
+  <span class="page-name">The Voice</span>
+
+  <div class="section-num">— 03</div>
+  <div class="section-eyebrow">Typography · The Trio</div>
+  <h2 class="section-title">Three voices,<br>one <em>house</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">The brand speaks through a deliberate trio: a serif for poetry, a Roman classical for ceremony, and a clean sans for utility. They are never substituted, never mixed in role.</p>
+
+  <div class="type-spec">
+    <div class="type-spec-meta">
+      <span class="type-tag">Display</span>
+      <span class="type-name">Cormorant Garamond — Italic</span>
+      <span class="type-role">Headlines · Editorial · Romance</span>
+    </div>
+    <div class="type-sample-display">Vajra Shone</div>
+    <p class="type-charset">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>a b c d e f g h i j k l m n o p q r s t u v w x y z &amp; 0 1 2 3 4 5 6 7 8 9</p>
+  </div>
+
+  <div class="type-spec alt">
+    <div class="type-spec-meta">
+      <span class="type-tag">Secondary</span>
+      <span class="type-name">Cinzel — Regular &amp; Medium</span>
+      <span class="type-role">Eyebrows · Labels · Locale</span>
+    </div>
+    <div class="type-sample-secondary">Surat · Atelier</div>
+    <p class="type-charset">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z &amp; 0 1 2 3 4 5 6 7 8 9</p>
+  </div>
+
+  <div class="type-spec body-spec">
+    <div class="type-spec-meta">
+      <span class="type-tag">Body</span>
+      <span class="type-name">Cormorant Garamond — Regular</span>
+      <span class="type-role">Long-form prose</span>
+    </div>
+    <p class="type-sample-body">Born of Surat, cut for the world. Vajra Shone is a quiet atelier where master cutters and goldsmiths bring centuries of craft to every setting we make.</p>
+    <p class="type-charset">The quick brown fox jumps over the lazy dog — 0123456789</p>
+  </div>
+
+  <div class="type-spec ui-spec">
+    <div class="type-spec-meta">
+      <span class="type-tag">Utility</span>
+      <span class="type-name">Inter — Light &amp; Regular</span>
+      <span class="type-role">UI · Forms · Captions</span>
+    </div>
+    <p class="type-sample-ui">Used for digital interface — checkout fields, address blocks, fine print, and any context where legibility at small sizes is non-negotiable. Never used for headlines or marketing copy.</p>
+    <p class="type-charset">The quick brown fox jumps over the lazy dog — 0123456789</p>
+  </div>
+
+  <div class="type-pairing-note">
+    <p>Cormorant carries the romance, Cinzel carries the ceremony, Inter carries the function. Never let one do the work of another — the silence between them is part of the brand.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 6 — TYPOGRAPHY (HIERARCHY) ============ -->
+<section class="page">
+  <div class="page-tag">03 — Typography</div>
+  <span class="page-num">06</span>
+  <span class="page-name">Type Scale</span>
+
+  <div class="section-num">— 03 (cont.)</div>
+  <div class="section-eyebrow">Type Scale &amp; Hierarchy</div>
+  <h2 class="section-title">A measured<br><em>cadence</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">A consistent scale across web, print, and packaging. All measurements are rendered in points (pt) for print and pixels (px) for screen — most digital applications use the screen column.</p>
+
+  <table class="scale-table">
+    <tr>
+      <td>Display</td>
+      <td><div class="scale-h1">A diamond, set forever.</div></td>
+      <td>72 / 88 px<br>54 / 66 pt</td>
+    </tr>
+    <tr>
+      <td>Heading 1</td>
+      <td><div class="scale-h1" style="font-size:34px;">Born of Surat, cut for the world.</div></td>
+      <td>48 / 56 px<br>36 / 42 pt</td>
+    </tr>
+    <tr>
+      <td>Heading 2</td>
+      <td><div class="scale-h2">The Signature Collection</div></td>
+      <td>32 / 40 px<br>24 / 30 pt</td>
+    </tr>
+    <tr>
+      <td>Heading 3</td>
+      <td><div class="scale-h3">Bespoke Atelier</div></td>
+      <td>24 / 32 px<br>18 / 24 pt</td>
+    </tr>
+    <tr>
+      <td>Eyebrow</td>
+      <td><div class="scale-eyebrow">— The Vajra Shone Process —</div></td>
+      <td>11 / 18 px<br>9 / 14 pt</td>
+    </tr>
+    <tr>
+      <td>Body</td>
+      <td><div class="scale-body">Vajra means thunderbolt — unbreakable, eternal. Shone is the radiance it leaves behind.</div></td>
+      <td>16 / 26 px<br>12 / 19 pt</td>
+    </tr>
+    <tr>
+      <td>Caption</td>
+      <td><div class="scale-caption">Hallmarked 18K · IGI Certified · Made in Surat</div></td>
+      <td>11 / 18 px<br>8.5 / 14 pt</td>
+    </tr>
+  </table>
+
+  <div class="type-pairing-note" style="margin-top:30px;">
+    <p>For body copy, set Cormorant Garamond at 16–17 px with line-height 1.55–1.7 for digital. In print, hold to 11–12 pt with 16–18 pt leading. Tighter scales feel rushed; looser ones lose intimacy.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 7 — BRAND PALETTE ============ -->
+<section class="page page-warm">
+  <div class="page-tag">04 — Palette</div>
+  <span class="page-num">07</span>
+  <span class="page-name">The Colour Story</span>
+
+  <div class="section-num">— 04</div>
+  <div class="section-eyebrow">Brand Palette</div>
+  <h2 class="section-title">Gold against<br><em>cream</em>, ink against <em>light</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">A restrained palette — three golds, three creams, one charcoal. The gold carries the brand; the creams hold space; the ink anchors. There is no decorative colour, and no exception is granted casually.</p>
+
+  <h3 style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.32em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:14px;">Primary Palette</h3>
+
+  <div class="swatch-grid">
+    <!-- Primary Gold -->
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#C9A45C;">
+        <span class="hex-on" style="color:#3d2f15;">Primary Gold</span>
+      </div>
+      <div class="swatch-meta">
+        <div class="swatch-name">Vajra Gold</div>
+        <div class="swatch-role">Primary · Brand Mark</div>
+        <div class="swatch-codes">
+          <b>HEX</b><span>#C9A45C</span>
+          <b>RGB</b><span>201 · 164 · 92</span>
+          <b>CMYK</b><span>20 · 32 · 70 · 8</span>
+          <b>Pantone</b><span>871 C (Metallic)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ink Charcoal -->
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#2B2B2B;">
+        <span class="hex-on" style="color:#E6C98F;">Ink Charcoal</span>
+      </div>
+      <div class="swatch-meta">
+        <div class="swatch-name">Heirloom Ink</div>
+        <div class="swatch-role">Anchor · Type · Frames</div>
+        <div class="swatch-codes">
+          <b>HEX</b><span>#2B2B2B</span>
+          <b>RGB</b><span>43 · 43 · 43</span>
+          <b>CMYK</b><span>0 · 0 · 0 · 83</span>
+          <b>Pantone</b><span>Black 6 C</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cream -->
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#F5EFE6;border-bottom:0.5px solid var(--line);">
+        <span class="hex-on" style="color:#A8894F;">Cream Background</span>
+      </div>
+      <div class="swatch-meta">
+        <div class="swatch-name">Surat Cream</div>
+        <div class="swatch-role">Primary Surface</div>
+        <div class="swatch-codes">
+          <b>HEX</b><span>#F5EFE6</span>
+          <b>RGB</b><span>245 · 239 · 230</span>
+          <b>CMYK</b><span>3 · 4 · 9 · 0</span>
+          <b>Pantone</b><span>9224 C</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlight Gold -->
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#E6C98F;">
+        <span class="hex-on" style="color:#6B5530;">Highlight Gold</span>
+      </div>
+      <div class="swatch-meta">
+        <div class="swatch-name">Light Gold</div>
+        <div class="swatch-role">Accent on Dark</div>
+        <div class="swatch-codes">
+          <b>HEX</b><span>#E6C98F</span>
+          <b>RGB</b><span>230 · 201 · 143</span>
+          <b>CMYK</b><span>10 · 20 · 50 · 0</span>
+          <b>Pantone</b><span>7501 C</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.32em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:10px;margin-top:8px;">Supporting Tones</h3>
+
+  <div class="palette-tertiary">
+    <div class="mini-swatch">
+      <div class="mini-color" style="background:#A8894F;"></div>
+      <h6>Dark Gold</h6>
+      <span>#A8894F</span>
+    </div>
+    <div class="mini-swatch">
+      <div class="mini-color" style="background:#6B5530;"></div>
+      <h6>Deep Gold</h6>
+      <span>#6B5530</span>
+    </div>
+    <div class="mini-swatch">
+      <div class="mini-color" style="background:#EFE6D8;"></div>
+      <h6>Warm Cream</h6>
+      <span>#EFE6D8</span>
+    </div>
+    <div class="mini-swatch">
+      <div class="mini-color" style="background:#E8DDC9;"></div>
+      <h6>Deep Cream</h6>
+      <span>#E8DDC9</span>
+    </div>
+  </div>
+
+  <div class="palette-usage">
+    <div>
+      <h4>Proportion Rule</h4>
+      <p>60% cream, 30% ink, 10% gold. Gold is precious — it earns its place by appearing rarely.</p>
+    </div>
+    <div>
+      <h4>Forbidden Mixes</h4>
+      <p>Never gold on warm cream alone (too low contrast). Never ink on dark gold. Never two creams adjacent without a divider.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 8 — ICONOGRAPHY ============ -->
+<section class="page">
+  <div class="page-tag">05 — Iconography</div>
+  <span class="page-num">08</span>
+  <span class="page-name">Marks &amp; Ornaments</span>
+
+  <div class="section-num">— 05</div>
+  <div class="section-eyebrow">Iconography Style</div>
+  <h2 class="section-title">Lines drawn<br>like <em>filigree</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">Iconography is rendered in a single hairline weight — never filled, never beveled — to mirror the engraving lines of fine jewellery. All icons live on a 24px grid, with stroke-width fixed at 1px (for 24px) scaling to 1.5px (for 36px+).</p>
+
+  <div class="icon-grid">
+    <!-- Diamond -->
+    <div class="icon-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 8 L38 20 L24 40 L10 20 Z"/>
+        <path d="M10 20 L38 20"/>
+        <path d="M24 8 L18 20 L24 40"/>
+        <path d="M24 8 L30 20 L24 40"/>
+      </svg>
+      <h6>Diamond</h6>
+      <span>Cut · Brilliance</span>
+    </div>
+    <!-- Ring -->
+    <div class="icon-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="30" r="11"/>
+        <path d="M19 19 L24 8 L29 19"/>
+      </svg>
+      <h6>Ring</h6>
+      <span>Bridal · Engagement</span>
+    </div>
+    <!-- Necklace -->
+    <div class="icon-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 12 Q24 28 38 12"/>
+        <path d="M24 24 L24 30"/>
+        <circle cx="24" cy="34" r="4"/>
+      </svg>
+      <h6>Necklace</h6>
+      <span>Pendant · Chain</span>
+    </div>
+    <!-- Earring -->
+    <div class="icon-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="14" r="4"/>
+        <path d="M24 18 L24 26"/>
+        <path d="M18 36 L24 26 L30 36 Z"/>
+      </svg>
+      <h6>Earring</h6>
+      <span>Drop · Stud</span>
+    </div>
+    <!-- Hallmark -->
+    <div class="icon-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="14"/>
+        <path d="M18 24 L22 28 L30 20"/>
+      </svg>
+      <h6>Hallmark</h6>
+      <span>Certified · Verified</span>
+    </div>
+    <!-- Atelier -->
+    <div class="icon-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 38 L10 22 L24 12 L38 22 L38 38 Z"/>
+        <path d="M20 38 L20 28 L28 28 L28 38"/>
+      </svg>
+      <h6>Atelier</h6>
+      <span>Workshop · Surat</span>
+    </div>
+    <!-- Gift Box -->
+    <div class="icon-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="10" y="18" width="28" height="22"/>
+        <path d="M10 26 L38 26"/>
+        <path d="M24 18 L24 40"/>
+        <path d="M16 18 Q16 10 24 18 Q32 10 32 18"/>
+      </svg>
+      <h6>Heirloom</h6>
+      <span>Packaging · Gift</span>
+    </div>
+    <!-- Star -->
+    <div class="icon-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 8 L28 20 L40 22 L31 30 L34 42 L24 35 L14 42 L17 30 L8 22 L20 20 Z"/>
+      </svg>
+      <h6>Bespoke</h6>
+      <span>Signature · Custom</span>
+    </div>
+  </div>
+
+  <div class="icon-rules">
+    <h4>The Icon System</h4>
+    <div class="icon-rules-grid">
+      <div class="icon-rule">
+        <b>Stroke</b>
+        <p>Hairline only. 1 px at 24px size, 1.5 px at 36px, 2 px at 48px+. Never filled, never gradient.</p>
+      </div>
+      <div class="icon-rule">
+        <b>Geometry</b>
+        <p>Drawn on a 24-unit grid. Round caps and round joins. Symmetry is preferred over asymmetry.</p>
+      </div>
+      <div class="icon-rule">
+        <b>Color</b>
+        <p>Dark Gold (#A8894F) on cream surfaces, Light Gold (#E6C98F) on Ink. Never multi-colour.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.32em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:10px;margin-top:14px;">Decorative Ornaments</h3>
+  <div class="ornament-row">
+    <svg width="80" height="20" viewBox="0 0 80 20" fill="none" stroke="currentColor" stroke-width="0.8">
+      <line x1="0" y1="10" x2="32" y2="10"/>
+      <path d="M32 10 L40 5 L48 10 L40 15 Z" fill="currentColor"/>
+      <line x1="48" y1="10" x2="80" y2="10"/>
+    </svg>
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="0.8">
+      <circle cx="20" cy="20" r="14"/>
+      <circle cx="20" cy="20" r="9"/>
+      <path d="M20 11 L23 20 L20 29 L17 20 Z" fill="currentColor"/>
+    </svg>
+    <svg width="80" height="20" viewBox="0 0 80 20" fill="none" stroke="currentColor" stroke-width="0.8">
+      <line x1="0" y1="10" x2="20" y2="10"/>
+      <circle cx="25" cy="10" r="2" fill="currentColor"/>
+      <line x1="30" y1="10" x2="50" y2="10"/>
+      <circle cx="55" cy="10" r="2" fill="currentColor"/>
+      <line x1="60" y1="10" x2="80" y2="10"/>
+    </svg>
+    <svg width="50" height="20" viewBox="0 0 50 20" fill="none" stroke="currentColor" stroke-width="0.8">
+      <path d="M0 10 Q12 0 25 10 Q38 20 50 10"/>
+    </svg>
+  </div>
+  <p class="ornament-caption">Hairline ornaments — used as section dividers, certificate borders, and packaging seals.</p>
+</section>
+
+<!-- ============ PAGE 9 — BUTTONS ============ -->
+<section class="page">
+  <div class="page-tag">06 — Buttons</div>
+  <span class="page-num">09</span>
+  <span class="page-name">Calls to Action</span>
+
+  <div class="section-num">— 06</div>
+  <div class="section-eyebrow">Buttons &amp; Calls to Action</div>
+  <h2 class="section-title">Quiet, deliberate,<br><em>gilded</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">Vajra Shone buttons are typeset in Cinzel small-caps with generous letter-spacing. They never use rounded corners, gradients, or drop shadows — only sharp edges, hairline borders, and a single hover state.</p>
+
+  <div class="button-pair">
+    <div class="button-card">
+      <h5>Primary · Solid</h5>
+      <button class="btn-demo btn-solid-demo">Book Consultation</button>
+      <p class="btn-caption">For the principal action on a page</p>
+    </div>
+    <div class="button-card">
+      <h5>Secondary · Outline</h5>
+      <button class="btn-demo btn-ghost-demo">Bespoke Design</button>
+      <p class="btn-caption">For secondary or alternative actions</p>
+    </div>
+  </div>
+
+  <div class="button-pair">
+    <div class="button-card dark">
+      <h5>Gold on Ink</h5>
+      <button class="btn-demo btn-gold-demo">Reserve a Visit</button>
+      <p class="btn-caption">For dark sections — campaign banners, footer, CTA blocks</p>
+    </div>
+    <div class="button-card dark">
+      <h5>Outline on Ink</h5>
+      <button class="btn-demo btn-outline-light-demo">Download Catalogue</button>
+      <p class="btn-caption">Secondary CTA against an Ink background</p>
+    </div>
+  </div>
+
+  <div class="button-pair" style="grid-template-columns:1fr;">
+    <div class="button-card">
+      <h5>Editorial Link</h5>
+      <a class="btn-demo btn-link-demo">Begin Your Bespoke →</a>
+      <p class="btn-caption">For inline editorial calls — articles, content blocks, footer navigation</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.32em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:8px;margin-top:8px;">Specifications</h3>
+
+  <table class="button-spec-table">
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Value</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Type</td>
+        <td>Cinzel · 10 / 11 px</td>
+        <td>Always uppercase</td>
+      </tr>
+      <tr>
+        <td>Tracking</td>
+        <td>0.24 em</td>
+        <td>0.28 em for editorial links</td>
+      </tr>
+      <tr>
+        <td>Padding</td>
+        <td>14 px · 30 px</td>
+        <td>Vertical · Horizontal</td>
+      </tr>
+      <tr>
+        <td>Border</td>
+        <td>0.75 px solid</td>
+        <td>Only for outline variants</td>
+      </tr>
+      <tr>
+        <td>Corner</td>
+        <td>0 px</td>
+        <td>Never round, never pill</td>
+      </tr>
+      <tr>
+        <td>Hover</td>
+        <td>Slight tone shift</td>
+        <td>No scale, no shadow</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ PAGE 10 — LOGO BACKGROUNDS ============ -->
+<section class="page">
+  <div class="page-tag">07 — Backgrounds</div>
+  <span class="page-num">10</span>
+  <span class="page-name">Application</span>
+
+  <div class="section-num">— 07</div>
+  <div class="section-eyebrow">Logo on Backgrounds</div>
+  <h2 class="section-title">Where the<br>mark may <em>live</em>.</h2>
+  <div class="divider"></div>
+  <p class="section-lead">The Vajra Shone wordmark is approved for five surface types. Outside of these — including imagery, busy patterns, or off-brand hues — the logo must be lifted onto a solid card before placement.</p>
+
+  <div class="bg-grid">
+    <div class="bg-card bg-cream">
+      <span class="bg-tag">Approved · Primary</span>
+      <img src="images/vs_logo_2_3.png" alt="logo on cream">
+      <span class="bg-caption">Cream — primary use</span>
+    </div>
+    <div class="bg-card bg-warm">
+      <span class="bg-tag">Approved · Soft</span>
+      <img src="images/vs_logo_2_3.png" alt="logo on warm cream">
+      <span class="bg-caption">Warm Cream — campaigns</span>
+    </div>
+    <div class="bg-card bg-deep">
+      <span class="bg-tag">Approved · Editorial</span>
+      <img src="images/vs_logo_2_3.png" alt="logo on deep cream">
+      <span class="bg-caption">Deep Cream — editorial</span>
+    </div>
+    <div class="bg-card bg-gold">
+      <span class="bg-tag">Approved · Special</span>
+      <img src="images/vs_logo_2_3.png" alt="logo on gold">
+      <span class="bg-caption">Gold + Ink ink — packaging only</span>
+    </div>
+  </div>
+
+  <div class="bg-grid" style="grid-template-columns:1fr;">
+    <div class="bg-card bg-ink" style="height:160px;">
+      <span class="bg-tag">Approved · Anchor</span>
+      <img src="images/vs_logo_2_3.png" alt="logo on ink">
+      <span class="bg-caption">Ink Charcoal + Light Gold ink — formal & nighttime applications</span>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.32em;color:var(--gold-dark);text-transform:uppercase;margin-bottom:8px;margin-top:18px;">Don'ts</h3>
+  <div class="dont-grid">
+    <div class="dont-card dont-stretch">
+      <span class="dont-x">×</span>
+      <img src="images/vs_logo_2_3.png" alt="dont stretch">
+      <span class="dont-label">Don't stretch</span>
+    </div>
+    <div class="dont-card dont-rotate">
+      <span class="dont-x">×</span>
+      <img src="images/vs_logo_2_3.png" alt="dont rotate">
+      <span class="dont-label">Don't rotate</span>
+    </div>
+    <div class="dont-card dont-noisy">
+      <span class="dont-x">×</span>
+      <img src="images/vs_logo_2_3.png" alt="dont busy">
+      <span class="dont-label">Don't place on patterns</span>
+    </div>
+    <div class="dont-card dont-recolor">
+      <span class="dont-x">×</span>
+      <img src="images/vs_logo_2_3.png" alt="dont recolor">
+      <span class="dont-label">Don't recolour</span>
+    </div>
+    <div class="dont-card dont-low-contrast">
+      <span class="dont-x">×</span>
+      <img src="images/vs_logo_2_3.png" alt="dont low contrast">
+      <span class="dont-label">Don't low contrast</span>
+    </div>
+    <div class="dont-card dont-shadow">
+      <span class="dont-x">×</span>
+      <img src="images/vs_logo_2_3.png" alt="dont shadow">
+      <span class="dont-label">Don't add effects</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 11 — CLOSING ============ -->
+<section class="page page-dark">
+  <div class="page-tag">Vajra Shone · Brand Guidelines</div>
+  <span class="page-num">11</span>
+  <span class="page-name">Colophon</span>
+
+  <div class="closing">
+    <div class="closing-mark">Vajra Shone</div>
+    <div class="closing-line"></div>
+    <p class="closing-text">"A diamond, set forever — and a brand kept just as carefully."</p>
+    <div class="closing-meta">
+      Edition 01 · Issued 2025<br>
+      Authored at the Vajra Shone Atelier<br>
+      Surat · Gujarat · India
+      <strong>End of Document</strong>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
